@@ -1,0 +1,98 @@
+{
+  "format_version": 1,
+  "id": "jersey-devil-psx",
+  "name": "Jersey Devil",
+  "kind": "recomp",
+  "platform": "psx",
+  "source_repo": "jersey-devil-recomp",
+  "rom_identity": {
+    "crc32": [
+      "38698d91"
+    ],
+    "md5": [
+      "02efbe3e74afb4dd86e510e15f540987"
+    ],
+    "sha1": [
+      "8ba20acc230b5308b92ae34be4c5e833b959d363"
+    ],
+    "disc_serials": [
+      "SCUS-94907"
+    ],
+    "sizes": [
+      186577104
+    ],
+    "filenames": [
+      "Jersey Devil (USA).cue",
+      "Jersey Devil (USA) (Track 1).bin"
+    ],
+    "track_counts": [
+      45
+    ],
+    "disc_fps": [
+      "3069f8485e6a6a2dd8fe5ac863fad1758857c72f978febfdf6df0c32303903e4"
+    ],
+    "require_cue": true
+  },
+  "rom_extensions": [
+    ".cue",
+    ".bin",
+    ".chd"
+  ],
+  "bios_identity": {
+    "required": true,
+    "name": "SCPH1001.BIN",
+    "profile": "SCPH1001",
+    "crc32": [
+      "37157331"
+    ],
+    "md5": [
+      "924e392ed05558ffdb115408c263dccf"
+    ],
+    "sha1": [
+      "10155d8d6e6e832d6ea66db9bc098321fb5e8ebf"
+    ],
+    "sha256": [
+      "71af94d1e47a68c11e8fdb9f8368040601514a42a5a399cda48c7d3bff1e99d3"
+    ],
+    "sizes": [
+      524288
+    ],
+    "filenames": [
+      "SCPH1001.BIN"
+    ]
+  },
+  "release": {
+    "github": "alexbeavs-ps1-ports/jersey-devil-recomp",
+    "allow_prerelease": false,
+    "asset_glob": {
+      "windows-x64": "jersey-devil-*-windows-x64.zip",
+      "linux-x64": "jersey-devil-*-linux-x64.zip",
+      "macos-arm64": "jersey-devil-*-macos-arm64.zip",
+      "macos-x64": "jersey-devil-*-macos-x64.zip"
+    }
+  },
+  "launch": {
+    "windows": "jersey_devil.exe",
+    "linux": "jersey_devil",
+    "macos": "jersey_devil"
+  },
+  "build": {
+    "source": {
+      "github": "alexbeavs-ps1-ports/jersey-devil-recomp",
+      "ref": ""
+    },
+    "toolchain": {
+      "id": "cmake-clang-v1",
+      "min_version": "1.0.14"
+    },
+    "generate": {
+      "engine": "psxrecomp",
+      "config": "game.toml"
+    },
+    "cmake": {
+      "build_dir": "build",
+      "target": "psx-runtime",
+      "config": "Release"
+    }
+  }
+}
